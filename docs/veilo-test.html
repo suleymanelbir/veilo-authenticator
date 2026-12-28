@@ -6,9 +6,9 @@
     <title>Veilo Authenticator - Kapalı Test Katılımı</title>
     <style>
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            background-color: #0f172a;
-            color: #f8fafc;
+            font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #0F172A;
+            color: #F8FAFC;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -17,61 +17,116 @@
             padding: 20px;
         }
         .card {
-            background-color: #1e293b;
+            background-color: #1E293B;
             border: 1px solid #334155;
             border-radius: 12px;
             padding: 32px;
             max-width: 440px;
             width: 100%;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
         }
-        h1 { font-size: 1.5rem; margin-top: 0; color: #38bdf8; }
-        p { color: #cbd5e1; font-size: 0.95rem; line-height: 1.5; }
-        .form-group { margin: 20px 0; }
+        .badge {
+            display: inline-block;
+            background-color: rgba(14, 165, 164, 0.15);
+            color: #2DD4BF;
+            border: 1px solid rgba(14, 165, 164, 0.3);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+        h1 {
+            font-size: 1.45rem;
+            margin: 0 0 12px 0;
+            color: #FFFFFF;
+            letter-spacing: -0.01em;
+        }
+        p {
+            color: #CBD5E1;
+            font-size: 0.95rem;
+            line-height: 1.55;
+            margin: 0 0 20px 0;
+        }
+        .form-group { margin-bottom: 16px; }
         input[type="email"] {
             width: 100%;
-            padding: 12px;
+            padding: 13px 14px;
             border-radius: 8px;
             border: 1px solid #475569;
-            background-color: #0f172a;
-            color: #fff;
+            background-color: #0F172A;
+            color: #FFFFFF;
             font-size: 1rem;
             box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.15s;
         }
+        input[type="email"]:focus { border-color: #0EA5A4; }
         button, .btn {
             display: block;
             width: 100%;
-            padding: 14px;
+            padding: 14px 16px;
             border: none;
             border-radius: 8px;
-            font-size: 1rem;
+            font-size: 0.98rem;
             font-weight: 600;
             text-align: center;
             text-decoration: none;
             cursor: pointer;
             box-sizing: border-box;
-            transition: opacity 0.2s;
+            transition: background-color 0.15s, transform 0.15s;
         }
-        button:hover, .btn:hover { opacity: 0.9; }
-        .btn-primary { background-color: #0284c7; color: #fff; }
-        <a href="https://groups.google.com/g/suleymanelbir" target="_blank" class="btn btn-step1">
-        <a href="https://play.google.com/store/apps/details?id=tr.veilo.authenticator.enterprise" target="_blank" class="btn btn-step2">
+        .btn-primary {
+            background-color: #1E40AF;
+            color: #FFFFFF;
+        }
+        .btn-primary:hover { background-color: #1D4ED8; }
+        
+        /* 1. Adım: Kurumsal Lacivert/Mavi Buton */
+        .btn-step1 {
+            background-color: #1E40AF;
+            color: #FFFFFF !important;
+            border: 1px solid #3B82F6;
+            margin-bottom: 12px;
+        }
+        .btn-step1:hover { background-color: #1D4ED8; }
+        
+        /* 2. Adım: Kurumsal Turkuaz/Zümrüt Buton */
+        .btn-step2 {
+            background-color: #0F766E;
+            color: #FFFFFF !important;
+            border: 1px solid #14B8A6;
+        }
+        .btn-step2:hover { background-color: #0D9488; }
+
         .hidden { display: none; }
         .step-box {
-            background-color: #0f172a;
+            background-color: #0F172A;
             border: 1px solid #334155;
-            border-radius: 8px;
-            padding: 16px;
+            border-radius: 10px;
+            padding: 20px;
             margin-top: 20px;
         }
-        .note { font-size: 0.82rem; color: #94a3b8; margin-top: 12px; }
+        .step-title {
+            margin: 0 0 16px 0;
+            color: #2DD4BF;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+        .note {
+            font-size: 0.84rem;
+            color: #94A3B8;
+            margin: 14px 0 0 0;
+            line-height: 1.45;
+        }
     </style>
 </head>
 <body>
 
 <div class="card">
+    <div class="badge">VEILO · KAPALI TEST</div>
     <h1>Veilo Authenticator Test Ekibi</h1>
-    <p>Kapalı test sürecine otomatik olarak katılmak için lütfen telefonunuzdaki Google Play Store'da açık olan <strong>Gmail adresinizi</strong> girin.</p>
+    <p>Kapalı test sürecine katılmak için lütfen telefonunuzdaki Google Play Store'da açık olan <strong>Gmail adresinizi</strong> girin.</p>
 
     <form id="testerForm">
         <div class="form-group">
@@ -81,7 +136,7 @@
     </form>
 
     <div id="linksSection" class="step-box hidden">
-        <p style="margin-top:0; color:#38bdf8; font-weight:600;">Kaydınız alındı! Kurulum için sırayla şu 2 adımı tamamlayın:</p>
+        <p class="step-title">Kaydınız alındı! Kurulum için sırayla şu 2 adımı tamamlayın:</p>
         
         <a href="https://groups.google.com/g/suleymanelbir" target="_blank" class="btn btn-step1">
             1. Google Test Grubuna Katıl
